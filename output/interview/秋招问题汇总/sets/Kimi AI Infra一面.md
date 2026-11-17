@@ -15,6 +15,24 @@
 9. [[../questions/MXFP8 与 block-wise FP8 有什么区别|MXFP8 和 block-wise FP8 区别？]]
 10. [[../questions/TMA 与 cp.async 如何选择|TMA 和 cp.async 怎么选？]]
 
+## 另一批面试回忆：通信与低精度
+
+以下按本次用户提供的 12 题原顺序；第 8 题的个人经历需本人如实填写。
+
+1. [[../questions/all-reduce 与 reduce-scatter 加 all-gather 是什么关系|AllReduce 算法]]
+2. [[../questions/all-reduce 与 reduce-scatter 加 all-gather 是什么关系|AllReduce 与 ReduceScatter + AllGather]]
+3. [[../questions/MoE 的专家并行 EP 如何工作，核心通信与系统难点是什么|DeepEP 中的 EP 通信]]
+4. [[../questions/TP Attention 后两种 EP 通信方案如何比较|EP 两种方案]]
+5. [[../questions/MoE 的专家并行 EP 如何工作，核心通信与系统难点是什么|EP 通信量估算]]
+6. [[../questions/TP Attention 后两种 EP 通信方案如何比较|TP Attention 后两种 EP 方案及 decode 比较]]
+7. [[../questions/NVFP4 格式是什么，与 MXFP4 有何区别|NVFP4 格式]]
+8. [[../questions/dequant 算子设计有哪些要点|dequant 算子要点与个人经历]]
+9. [[../questions/NVFP4 的 global scale 如何融入 fused MoE kernel|global scale 与 fused MoE]]
+10. [[../questions/Hadamard rotation 如何用于量化与 FlashAttention-3|Hadamard rotation 原理]]
+11. [[../questions/Hadamard rotation 如何用于量化与 FlashAttention-3|Hadamard 能否用于 attention]]
+12. [[../questions/Hadamard rotation 如何用于量化与 FlashAttention-3|FlashAttention-3 如何使用 Hadamard]]
+
+
 ## 返回
 
 - [[../README|秋招问题汇总]]

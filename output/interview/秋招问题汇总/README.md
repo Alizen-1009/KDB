@@ -44,6 +44,15 @@
 
 ## 全部通用问题
 
+### Kimi 通信与低精度新增题
+
+- [[questions/TP Attention 后两种 EP 通信方案如何比较|TP Attention 后两种 EP 方案]]
+- [[questions/NVFP4 格式是什么，与 MXFP4 有何区别|NVFP4 格式]]
+- [[questions/dequant 算子设计有哪些要点|dequant 算子设计]]
+- [[questions/NVFP4 的 global scale 如何融入 fused MoE kernel|global scale 与 fused MoE]]
+- [[questions/Hadamard rotation 如何用于量化与 FlashAttention-3|Hadamard 与 FlashAttention-3]]
+
+
 ### CUDA 截图系列新增题
 
 - [[questions/batch1 decode 融合算子访存不合并如何优化|batch1 decode 融合访存优化]]

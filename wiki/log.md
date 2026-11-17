@@ -2018,3 +2018,8 @@
 - 创建来源页和 DWDP 概念页
 - 更新 DP Attention、Expert Parallelism、PD分离交叉引用
 - 未发现与既有相关页面直接冲突；上游实现状态待核实
+
+## [2026-11-17] interview | Kimi 面试：AllReduce、EP、NVFP4 与 Hadamard
+
+- 新建 5 个问题页，更新 2 个既有问题页及 Kimi 系列、题库入口
+- 待核实：具体后端版本、scale 布局与实际性能；个人 dequant 经历由用户填写

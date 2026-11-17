@@ -45,6 +45,12 @@ $$V_{total}\approx2TkHb$$
 - 热门 experts/ranks、padding 和同步等待。
 - 通信计算重叠只能隐藏可重叠部分，不能让物理搬运免费。
 
+### DeepEP 的 dispatch 和 combine
+
+路由先产生每个 token 的 top-k expert、权重及目标 rank；dispatch 打包激活及路由元数据，按目的地动态交换到专家 owner，接收后布局适配本地 grouped GEMM。combine 将专家结果按原 token 路径返回并加权归并；权重具体在哪个阶段应用取决于接口。它是动态、不均匀的 all-to-all 类通信，而不是固定每个 rank 发送等量数据。local 命中不必跨 rank；rank 去重、GPU 侧计数、padding 和是否使用 RDMA 均取决于版本与后端。详见 [[DeepEP normal 与 low-latency 模式有什么区别|DeepEP 模式]] 和 [[TP Attention 后两种 EP 通信方案如何比较|两种 EP 方案的完整账本]]。
+
+题目出处：用户提供的 Kimi 面试回忆，第 3–5 题；实现参考 [DeepEP 官方仓库](https://github.com/deepseek-ai/DeepEP)。
+
 历史长篇解释沿文末原稿阅读；本次仅补充上述题干对应的机制、公式和边界。
 
 ## 关联知识
@@ -69,6 +75,8 @@ $$V_{total}\approx2TkHb$$
 - 2TkHb 为显式假设下的机制推导；具体后端的 rank 去重、量化与链路流量需核对版本或 profiler。
 
 ## 所属题单
+
+- [[../sets/Kimi AI Infra一面|Kimi AI Infra 一面]]
 
 - [[../sets/英伟达AI Infra五面面经|英伟达 AI Infra 五面面经]]
 
