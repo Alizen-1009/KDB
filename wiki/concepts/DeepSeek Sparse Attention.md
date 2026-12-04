@@ -1,7 +1,7 @@
 ---
 type: concept
 topic: 注意力机制
-sources: 2
+sources: 3
 updated: 2026-08-27
 ---
 
@@ -85,6 +85,7 @@ u_t = Attention(h_t, {c_s | s in selected})
 - Lightning indexer 仍是 `O(L²)`；“整体线性”并不成立，只是 indexer 每次打分比完整 MLA attention 轻得多。
 - 论文 Figure 3 使用 H800 GPU 集群实际服务 benchmark，并按 `$2/GPU-hour` 换算；短上下文 prefill 使用 masked MHA mode 模拟 DSA。
 - Figure 3 未给精确数字表，不能从图中估读固定美元成本或速度倍数。
+- **稀疏 KV 卸载与 Indexer 显存下界**：[[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]] 展示了 DSA/sparse-MLA 在推理系统侧的另一重收益——因为每步只 attend 到 top-K token，vLLM 的 [[Hybrid HiSparse]] 可在显存受压时把其余 sparse-MLA KV 卸载到 CPU，仅在 GPU 保留请求尾部与 token 级 hot buffer。但 **Indexer KV 必须保持 GPU 常驻且仍随上下文线性增长**，成为高并发下活跃请求的新 HBM 下界；配合 [[IndexShare]] 缩减 Indexer 层比例后，该下界才能进一步下降。
 
 ## 关键权衡
 
@@ -99,14 +100,17 @@ u_t = Attention(h_t, {c_s | s in selected})
 - [[../entities/DeepSeek-AI]]
 - [[../entities/GLM-5 系列]]
 - [[../entities/GLM-5.3-Flash]]
+- [[../entities/vLLM]]
 
 ## 相关来源
 
 - [[../sources/DeepSeek-V3.2-Exp：Boosting Long-Context Efficiency with DeepSeek Sparse Attention]]
 - [[../sources/glm-5-architecture-evolution]]
+- [[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]]
 
 ## 相关概念
 
+- [[Hybrid HiSparse]]
 - [[Qwen Sparse Attention]]
 - [[IndexShare]]
 - [[KDA]]

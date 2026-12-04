@@ -1,7 +1,7 @@
 ---
 type: concept
 topic: KV Cache
-sources: 3
+sources: 4
 updated: 2026-06-12
 ---
 
@@ -52,25 +52,32 @@ updated: 2026-06-12
 - LLM 归纳：减少本地层级会提高对远端存储有效带宽、尾延迟和可用性的要求，应同时核算命中收益、传输与排队成本。
 - 原文“仅保留 G3.5”“计算节点无状态”不能理解为执行期不需要 HBM KV 或请求状态；G1–G4 是作者的层级命名，不是统一标准。
 
+## 稀疏 KV 的压力驱动卸载（Hybrid HiSparse）
+
+[[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]] 补充了常规 dense offloading 的一道结构性边界：常规分级卸载能避免抢占后的重新 prefill，但 dense attention 仍要求运行中请求的全部 token 驻留 GPU，因此同时运行请求的并发上限仍受 GPU HBM 约束。
+
+针对 sparse-[[MLA]] 模型，[[../entities/vLLM|vLLM]] 引入 [[Hybrid HiSparse]]：显存充足时全量驻留 GPU，显存受压时原地按页释放冷页至 host，仅在 GPU 保留请求尾部、常驻的 Indexer KV 与共享 HMA block pool 的 token 级 LRU hot buffer，允许请求在部分驻留状态下继续 decode；而 Indexer KV 等非 sparse-MLA cache group 仍由原生 `OffloadingConnector`（`TieringOffloadingSpec`）按块独立卸载。
+
 ## 相关实体
 
 - [[../entities/DeepInfer]]
 - [[../entities/LMCache]]
 - [[../entities/Mooncake]]
 - [[../entities/FlexKV]]
-
 - [[../entities/RTP-LLM]]
 - [[../entities/vLLM]]
 - [[../entities/SGLang]]
 
 ## 相关来源
 
+- [[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]]
 - [[../sources/谈谈 DeepInfer]]
 - [[../sources/KV Cache 研习社 · 深潜  LMCache、Mooncake、FlexKV——三条路线谁在改写 KV 的命运？]]
 - [[../sources/RTP-LLM]]
 
 ## 相关概念
 
+- [[Hybrid HiSparse]]
 - [[KV Cache]]
 - [[Prefix Caching]]
 - [[缓存感知路由]]

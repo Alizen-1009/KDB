@@ -1,7 +1,7 @@
 ---
 type: concept
 topic: 投机解码
-sources: 4
+sources: 5
 updated: 2026-07-08
 ---
 
@@ -92,6 +92,7 @@ MTP 不是 [[Speculative Decoding]] 本身，而是 speculative decoding 里“�
 
 - 接受率决定收益上限：MTP 猜得越准，一次 target forward 能接受的 token 越多。
 - draft 长度不是越长越好：更长 draft 提高理论并行度，也增加错误候选、KV cache 预留和回退管理成本。
+- **与稀疏 KV 卸载组合时的缓冲开销**：在 [[../entities/vLLM|vLLM]] 的 [[Hybrid HiSparse]] 中，投机解码通过共享请求 hot state 的 per-step replayable resolver plans 协作；但截至 2026-09-08 博客发布时，因为 hot buffer 需同时容纳全部验证 token，启用 MTP 会把每请求 hot buffer 从默认 `2 × top-K` 扩至 `(num_speculative_tokens + 2) × top-K`，进一步限制高并发（作者称后续计划放松此约束）。
 - 训练耦合更强：相比外接独立小 draft model，MTP 往往需要模型训练或结构上专门支持。
 - 采样质量依赖验证规则：贪心解码下较直观；采样场景需要严格的 speculative sampling / rejection sampling 才能保持 target 分布。
 
@@ -103,6 +104,7 @@ MTP 不是 [[Speculative Decoding]] 本身，而是 speculative decoding 里“�
 
 - [[../entities/GLM-5 系列]]
 - [[../entities/GLM-5.3-Flash]]
+- [[../entities/vLLM]]
 
 ## 相关来源
 
@@ -110,11 +112,13 @@ MTP 不是 [[Speculative Decoding]] 本身，而是 speculative decoding 里“�
 - [[../sources/Gemma 4：Drafter 详解]]
 - [[../sources/RTP-LLM]]
 - [[../sources/glm-5-architecture-evolution]]
+- [[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]]
 
 ## 相关概念
 
 - [[Speculative Decoding]]
 - [[MTP Drafter]]
 - [[KV Cache]]
+- [[Hybrid HiSparse]]
 - [[IndexShare]]
 - [[DeepSeek Sparse Attention]]

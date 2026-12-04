@@ -2,7 +2,7 @@
 type: entity
 entity_type: 框架
 topic: 推理服务
-sources: 23
+sources: 24
 updated: 2026-06-12
 ---
 
@@ -50,9 +50,11 @@ updated: 2026-06-12
 
 - `Taking vLLM Apart` 描述 GPU-less frontend：CPU render 将请求模板化并转为 token IDs，token-only engine 执行推理，derender 将输出恢复为响应；该切分可与 PD 分离叠加。render、engine、derender 的模型、tokenizer、模板和 parser 配置需一致。
 - 原文指出流式 derender 的 reasoning/tool parser 重放可能成为 CPU 与网络瓶颈；相关实现、修复状态和 v0.31.0 起的示例接口应按实际版本核实，不能把特定 parser 的复杂度推广到所有实现。
+- `GLM 5.3 Optimizations, Part 1` 介绍了 [[../concepts/Hybrid HiSparse|Hybrid HiSparse]]：vLLM 将 HiSparse 集成为构建在 Hybrid Memory Allocator（HMA）共享 block pool 上的压力驱动稀疏 KV 卸载层，仅管理 sparse-MLA KV；hot buffer 与 resident page 共处同一 KV-cache tensor，decode 侧通过单一 fused kernel 解析 top-K 并保持 CUDA Graph 可捕获。其他 cache group（含 Indexer KV）继续由原生 `OffloadingConnector`（`TieringOffloadingSpec`）独立卸载，pinned host pool 按 DP replica 分配并在本地 TP ranks 间共享。
 
 ## 相关概念
 
+- [[../concepts/Hybrid HiSparse]]
 - [[../concepts/MoE]]
 - [[../concepts/算子融合]]
 - [[Continuous Batching]]
@@ -90,6 +92,7 @@ updated: 2026-06-12
 
 ## 相关来源
 
+- [[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]]
 - [[../sources/Taking vLLM Apart A Practical Guide to Disaggregated Serving]]
 
 - [[../sources/AI Infra 早报｜vLLM 让 MoE 下投影少搬一次数据]]
@@ -139,3 +142,4 @@ updated: 2026-06-12
 - K3官方博客是权重发布前Preview：Non-disaggregated Serving已工作，但FlashKDA Backend Selection、PD/Offload Prefix Cache、EP与Vendor Validation仍在进行；不能把“已集成”自动写成“所有部署路径已完成生产验证”。
 - DFlash/DSpark benchmark 启动命令使用 `vllm/vllm-openai:latest` 且未显式设置 `--tensor-parallel-size`；虽然正文称 vLLM `0.26.0` 和 8×A800 环境，实际 image digest、计算 GPU 数与 TP 拓扑仍待核实，吞吐结果不能视为框架通用基线。
 - GLM 支持矩阵只对应 commit `94d96e2446d6`：该 commit 支持 `GlmMoeDsaForCausalLM` 路线，但未找到 `Glm5NextForConditionalGeneration` / `glm5_next` 注册；不能把后续 release、外部分支或通用 KDA kernel 的存在倒推为该 commit 原生支持 GLM-5.3-Flash。
+- Hybrid HiSparse 博客评测基于 `neuralmagic/vllm` commit `e8ef1e07bd`（基线 `80cb71c9ff`），计划在 vLLM v0.30 广泛提供，当前仅支持 NVIDIA GPU；发文时启用 MTP 需将每请求 hot buffer 扩至 `(num_speculative_tokens + 2) × top-K`，相关约束和最终配置参数需按正式版本核实。

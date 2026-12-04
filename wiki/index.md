@@ -25,15 +25,15 @@
 
 ## 资源统计
 
-- 原始文章：87
+- 原始文章：89
 - 原始论文：10
 - 原始仓库：0
 - 原始数据集：0
 - 原始图片：19
 - 原始代码：1
-- 来源文件：71
+- 来源文件：72
 - 实体文件：53
-- 概念文件：121
+- 概念文件：122
 - 报告文件：39
 - HTML 导出：0
 - 面试文件：12
@@ -60,8 +60,9 @@
 - [[../wiki/concepts/混合注意力|混合注意力]]
 - [[../wiki/concepts/线性注意力递归状态|线性注意力递归状态]]
 
-### KV Cache（8）
+### KV Cache（9）
 
+- [[../wiki/concepts/Hybrid HiSparse|Hybrid HiSparse]]
 - [[../wiki/concepts/KV Cache|KV Cache]]
 - [[../wiki/concepts/PagedAttention|PagedAttention]]
 - [[../wiki/concepts/Prefix Caching|Prefix Caching]]
@@ -276,7 +277,7 @@
 
 ## 来源摘要（按类型）
 
-### 文章（49）
+### 文章（50）
 
 - [[../wiki/sources/2026 年MoE 架构正在发生一次关键变化|2026 年MoE 架构正在发生一次关键变化]]
 - [[../wiki/sources/A Preview of Production-Scale Kimi K3 Support on vLLM|A Preview of Production-Scale Kimi K3 Support on vLLM]]
@@ -286,6 +287,7 @@
 - [[../wiki/sources/DeepSeekV4中RoPE设计解析|DeepSeekV4中RoPE设计解析]]
 - [[../wiki/sources/Dynamic persistent tile scheduling with Cluster Launch Control (CLC) on NVIDIA Blackwell GPUs|Dynamic persistent tile scheduling with Cluster Launch Control (CLC) on NVIDIA Blackwell GPUs]]
 - [[../wiki/sources/Flash Attention 详细解释推演与Pytorch代码实现|Flash Attention 详细解释推演与Pytorch代码实现]]
+- [[../wiki/sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM|GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]]
 - [[../wiki/sources/Gemma 4 核心技术深度解析：PLE、Shared KV Cache 与全模态架构|Gemma 4 核心技术深度解析：PLE、Shared KV Cache 与全模态架构]]
 - [[../wiki/sources/Gemma 4：Drafter 详解|Gemma 4：Drafter 详解]]
 - [[../wiki/sources/KV Cache 研习社 · 深潜  LMCache、Mooncake、FlexKV——三条路线谁在改写 KV 的命运？|KV Cache 研习社 · 深潜  LMCache、Mooncake、FlexKV——三条路线谁在改写 KV 的命运？]]

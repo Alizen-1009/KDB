@@ -1,7 +1,7 @@
 ---
 type: concept
 topic: 注意力机制
-sources: 1
+sources: 2
 updated: 2026-08-27
 ---
 
@@ -52,8 +52,12 @@ Shared layers       -> 复用这些 indices   -> 各自用自己的 Q/K/V 执行
 
 - [[../entities/GLM-5 系列|GLM-5.2]] 使用跨层 IndexShare，并保留 MTP iteration sharing。
 - GLM-5 没有 IndexShare；GLM-5.1 与 GLM-5 公开 Base 配置相同，不能把 5.1 的后训练升级归因于 IndexShare。
-- GLM-5.3 官方说明使用与 5.2 相同 Base，但没有独立公开文本 checkpoint config；这一结论来自官方说明，不是直接核对 5.3 config。
+- GLM-5.3 官方说明使用与 5.2 相同 Base，早期来源（`glm-5-architecture-evolution`）未核对到独立公开文本 checkpoint config；后续 2026-09-08 [[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM|vLLM 官方博客]] 直接以 `zai-org/GLM-5.3` 部署，并说明其 IndexShare（引用 `arXiv:2603.12201`）实现“每 4 个 sparse-MLA 层仅 1 个 indexer 层”（与 5.2 的 `index_topk_freq=4` 口径大体吻合；精确层分布仍以各版本实际 config 为准）。
 - [[../entities/GLM-5.3-Flash]] 的 DSA `indexer_types` 全为 `full`，没有 5.2 式跨层 IndexShare；它仍启用 MTP iteration sharing。
+
+## 与稀疏 KV 卸载（Hybrid HiSparse）的协同
+
+在 [[Hybrid HiSparse]] 这类 sparse-MLA 卸载方案中，非选中的 sparse-MLA KV 可卸载到 host 内存，但活跃请求的 **Indexer KV 仍需常驻 GPU 并随上下文长度增长**。vLLM 博客指出，GLM-5.3 借助跨层 IndexShare 将 Indexer 层数压至约 1/4，大幅降低了必须常驻 HBM 的 Indexer KV 占用，使单节点 8× H200 得以支撑 1M 上下文与更高并发。
 
 ## 与 K-pool / QSA 的边界
 
@@ -71,13 +75,16 @@ Shared layers       -> 复用这些 indices   -> 各自用自己的 Q/K/V 执行
 
 - [[../entities/GLM-5 系列]]
 - [[../entities/GLM-5.3-Flash]]
+- [[../entities/vLLM]]
 
 ## 相关来源
 
 - [[../sources/glm-5-architecture-evolution]]
+- [[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]]
 
 ## 相关概念
 
+- [[Hybrid HiSparse]]
 - [[DeepSeek Sparse Attention]]
 - [[MLA]]
 - [[Multi-Token Prediction]]

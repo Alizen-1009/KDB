@@ -2,7 +2,7 @@
 type: entity
 entity_type: 模型
 topic: 模型架构
-sources: 1
+sources: 2
 updated: 2026-08-27
 ---
 
@@ -39,10 +39,11 @@ GLM-5 系列是 [[Z.ai]] 的模型家族：GLM-5 / 5.1 / 5.2 / 5.3 沿用 `744B-
 - GLM-5.2 的 [[../concepts/IndexShare]] 配置产生 `21` 个 Full 与 `57` 个 Shared Indexer，跨层共享的是 top-k token indices；共享层仍使用自己的 Q/K/V 执行自己的 MLA。
 - `index_share_for_mtp_iteration=true` 是 MTP iterations 间复用，与跨 Transformer 层 IndexShare 是两个维度。
 - 官方称 `1M` context 下每 token FLOPs 约降低 `2.9×`；该数字未经本地复测。
-- GLM-5.3 仅能依据官方说明视为与 GLM-5.2 相同 Base；不能写成已经直接核对独立 5.3 config。
+- GLM-5.3 早期整理（`glm-5-architecture-evolution`）仅能依据官方说明视为与 GLM-5.2 相同 Base，未核对独立 5.3 config。后续 2026-09-08 [[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM|vLLM 官方博客]] 已直接使用 `zai-org/GLM-5.3` 进行单节点 8× H200（TP8、FP8 KV cache、MTP3）serving 评测，并说明 GLM-5.3 的 [[../concepts/IndexShare|IndexShare]] 使每 4 个 sparse-MLA 层仅对应 1 个 indexer 层，大幅压低必须常驻 GPU 的 Indexer KV 体积；结合 vLLM [[../concepts/Hybrid HiSparse|Hybrid HiSparse]] 后，单台 8× H200 首次能够承载 GLM-5.3 的 1M 上下文并在多轮 Agent 负载下提升并发（具体图上数值因本地未存 SVG 图待核实）。
 
 ## 相关概念
 
+- [[../concepts/Hybrid HiSparse]]
 - [[../concepts/DeepSeek Sparse Attention]]
 - [[../concepts/IndexShare]]
 - [[../concepts/MLA]]
@@ -53,9 +54,11 @@ GLM-5 系列是 [[Z.ai]] 的模型家族：GLM-5 / 5.1 / 5.2 / 5.3 沿用 `744B-
 ## 相关来源
 
 - [[../sources/glm-5-architecture-evolution]]
+- [[../sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM]]
 
 ## 冲突与备注
 
 - “GLM-5.2 才开始使用 DSA”不准确：GLM-5 与 GLM-5.1 已使用 DSA，5.2 新增的是 IndexShare。
 - “GLM-5.3 使用 KDA”不准确：KDA + DSA 混合架构属于 GLM-5.3-Flash。
 - GLM-5.3-Flash 不是 GLM-5.3 的量化或蒸馏版本，应作为独立 Base 阅读。
+- 关于 GLM-5.3 的 Indexer 比例与公开 checkpoint：`glm-5-architecture-evolution` 记录当时无独立 5.3 公开文本 config（5.2 为 78 层中 21 Full + 57 Shared），而 2026-09-08 vLLM 博客直接部署 `zai-org/GLM-5.3` 并概称“每 4 个 sparse-MLA 层 1 个 indexer 层”；两处按来源时间与精度口径并存，精确层表仍以实际 checkpoint config 为准。

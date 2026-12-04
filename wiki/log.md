@@ -2023,3 +2023,12 @@
 
 - 新建 5 个问题页，更新 2 个既有问题页及 Kimi 系列、题库入口
 - 待核实：具体后端版本、scale 布局与实际性能；个人 dequant 经历由用户填写
+
+## [2026-12-02] ingest | GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM
+
+- 读取原始资料：`raw/articles/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM.md`
+- 创建来源页：`wiki/sources/GLM 5.3 Optimizations, Part 1 Hybrid HiSparse Offloading in vLLM.md`
+- 创建概念页：`wiki/concepts/Hybrid HiSparse.md`
+- 更新概念页：`wiki/concepts/分层 KV Cache.md`、`wiki/concepts/DeepSeek Sparse Attention.md`、`wiki/concepts/IndexShare.md`、`wiki/concepts/Multi-Token Prediction.md`
+- 更新实体页：`wiki/entities/vLLM.md`、`wiki/entities/vLLM Team.md`、`wiki/entities/GLM-5 系列.md`，并补充 `wiki/maps/KV Cache.md` 导读
+- 未发现机制层直接冲突；已按时间线衔接 `GLM-5.3` 公开部署口径与早期无独立 config 的记录，并标注远程 SVG 图表数值待核实
